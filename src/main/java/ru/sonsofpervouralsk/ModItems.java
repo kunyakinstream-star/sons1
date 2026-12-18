@@ -11,7 +11,6 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.Consumables;
 import ru.sonsofpervouralsk.item.ConsumableItem;
 import ru.sonsofpervouralsk.item.LeninBustItem;
 import ru.sonsofpervouralsk.item.PoemBookItem;
@@ -39,10 +38,10 @@ public final class ModItems {
 
     public static final Item CIGARETTES = register("cigarettes",
             p -> new ConsumableItem(p, ConsumableItem.Kind.CIGARETTE),
-            new Item.Properties().stacksTo(20).food(NO_NUTRITION, Consumables.DEFAULT_FOOD));
+            new Item.Properties().stacksTo(20).food(NO_NUTRITION));
     public static final Item CHIPS = register("chips",
             p -> new ConsumableItem(p, ConsumableItem.Kind.CHIPS),
-            new Item.Properties().stacksTo(16).food(CHIPS_FOOD, Consumables.DEFAULT_FOOD));
+            new Item.Properties().stacksTo(16).food(CHIPS_FOOD));
 
     public static final Item EMBER = register("ember", Item::new, new Item.Properties());
     public static final Item SHAKER = register("shaker", ShakerItem::new, new Item.Properties().stacksTo(1));
@@ -50,7 +49,7 @@ public final class ModItems {
 
     private static Item.Properties drink() {
         return new Item.Properties().stacksTo(16)
-                .food(NO_NUTRITION, Consumables.DEFAULT_DRINK)
+                .food(NO_NUTRITION)
                 .usingConvertsTo(Items.GLASS_BOTTLE);
     }
 
